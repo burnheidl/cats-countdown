@@ -1,0 +1,23 @@
+apply from: 'dependencies.gradle'
+
+allprojects {
+
+    repositories {
+        maven { url repositoryBaseURL + '/testautomation-ext-local' }
+        maven { url repositoryBaseURL + '/jcenter' }
+    }
+
+    apply plugin: 'eclipse'
+}
+
+subprojects {
+    apply plugin: 'java'
+    apply plugin: 'maven-publish'
+	
+	dependencies {
+		compile "org.apache.httpcomponents:httpcore:4.4"
+		compile "commons-io:commons-io:2.4"
+		compile(group: 'com.google.guava', name: 'guava', version: '28.2-jre')
+		compile(group: 'org.apache.commons', name: 'commons-lang3', version: '3.4')
+	}
+}

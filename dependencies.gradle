@@ -1,0 +1,8 @@
+ext {
+    versions = [:]
+    libraries = [:]
+}
+
+versions.junit = "4.12"
+
+libraries.junit = "junit:junit:${versions.junit}"
